@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitalVerse Library | Book Details</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <i class="fas fa-book-open"></i>
+            DigitalVerse
+        </a>
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="library.html">Library</a>
+            <a href="categories.html">Categories</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+
+            <div class="menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- Book Details -->
+
+    <section class="book-details-section">
+
+        <div class="book-details-container">
+
+            <div class="book-image">
+
+                <img
+                    id="bookCover"
+                    src="https://via.placeholder.com/300x450"
+                    alt="Book Cover">
+
+            </div>
+
+            <div class="book-info">
+
+                <span id="bookCategory"
+                    class="book-category">
+                    Category
+                </span>
+
+                <h1 id="bookTitle">
+                    Book Title
+                </h1>
+
+                <h3 id="bookAuthor">
+                    Author Name
+                </h3>
+
+                <p id="bookRating">
+                    ⭐ 4.8
+                </p>
+
+                <p id="bookDescription">
+                    Description will appear here.
+                </p>
+
+                <div class="book-actions">
+
+                    <button
+                        id="favoriteBtn"
+                        class="action-btn">
+
+                        <i class="fas fa-heart"></i>
+                        Add to Favorites
+
+                    </button>
+
+                    <button
+                        id="readingBtn"
+                        class="action-btn">
+
+                        Read Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Related Books -->
+
+    <section>
+
+        <div class="section-title">
+
+            <h2>Related Books</h2>
+
+            <p>
+                You may also like these books
+            </p>
+
+        </div>
+
+        <div
+            id="relatedBooks"
+            class="book-grid">
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <h2>DigitalVerse Library</h2>
+
+            <p>
+                Explore knowledge without limits.
+            </p>
+
+            <div class="socials">
+
+                <a href="#">
+                    <i class="fab fa-facebook"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fab fa-twitter"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 DigitalVerse Library
+        </div>
+
+    </footer>
+
+    <script src="js/books.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+        const bookId =
+            Number(params.get("id"));
+
+        const book =
+            books.find(
+                b => b.id === bookId
+            );
+
+        if(book){
+
+            document.getElementById(
+                "bookCover"
+            ).src = book.cover;
+
+            document.getElementById(
+                "bookTitle"
+            ).textContent = book.title;
+
+            document.getElementById(
+                "bookAuthor"
+            ).textContent =
+                "By " + book.author;
+
+            document.getElementById(
+                "bookCategory"
+            ).textContent =
+                book.category;
+
+            document.getElementById(
+                "bookRating"
+            ).textContent =
+                "⭐ " + book.rating;
+
+            document.getElementById(
+                "bookDescription"
+            ).textContent =
+                book.description;
+
+            document
+                .getElementById(
+                    "favoriteBtn"
+                )
+                .addEventListener(
+                    "click",
+                    () =>
+                    addToFavorites(book.id)
+                );
+
+            document
+                .getElementById(
+                    "readingBtn"
+                )
+                .addEventListener(
+                    "click",
+                    () =>
+                    addToReadingList(book.id)
+                );
+
+            const related =
+                books.filter(
+                    b =>
+                    b.category ===
+                    book.category &&
+                    b.id !== book.id
+                )
+                .slice(0,4);
+
+            const relatedContainer =
+                document.getElementById(
+                    "relatedBooks"
+                );
+
+            related.forEach(item => {
+
+                relatedContainer.innerHTML += `
+                    <div class="book-card">
+
+                        <img
+                        src="${item.cover}"
+                        alt="${item.title}">
+
+                        <h3>
+                            ${item.title}
+                        </h3>
+
+                        <p>
+                            ${item.author}
+                        </p>
+
+                        <span>
+                            ${item.category}
+                        </span>
+
+                        <br><br>
+
+                        <a
+                        href="book-details.html?id=${item.id}"
+                        class="btn primary-btn">
+
+                        View Details
+
+                        </a>
+
+                    </div>
+                `;
+
+            });
+
+        } else {
+
+            document.body.innerHTML = `
+                <h1 style="
+                text-align:center;
+                margin-top:100px;">
+                Book Not Found
+                </h1>
+            `;
+
+        }
+
+    </script>
+
+</body>
+</html>
